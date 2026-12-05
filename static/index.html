@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARIFEEN & ZUBAIR</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<aside><h2>◆ ARIFEEN & ZUBAIR</h2><small>WORKSHOP INTELLIGENCE</small><nav><button onclick="view('overview')">Overview</button><button onclick="view('agent')">✦ AI Workshop Agent</button><button onclick="view('repairs')">Repair Management</button><button onclick="view('customers')">Customers</button><button onclick="view('inventory')">Inventory</button><button onclick="view('approvals')">AI Approvals</button><button onclick="view('audit')">Activity Logs</button></nav><p class="foot">Local demo workspace</p></aside>
+<main><header><div><small>WORKSPACE / <span id="crumb">OVERVIEW</span></small><h1 id="heading">Workshop overview</h1></div><button class="primary" onclick="seed()">Load demo data</button></header>
+<section id="overview"><div class="hero"><small>WORKSHOP OVERVIEW</small><h2>Run your workshop with intelligence.</h2><p>One workspace for repairs, customers, inventory and AI-assisted decisions.</p><button onclick="view('agent')">Open AI Agent →</button></div><div class="stats" id="stats"></div><article><h3>Recent repair jobs</h3><div id="recent"></div></article></section>
+<section id="agent" class="hide"><h2>AI Workshop Agent</h2><p class="muted">Describe a complaint. The agent prepares a workflow and requests technician approval.</p><div class="columns"><article><label>Customer name</label><input id="name" value="Walk-in Customer"><label>Customer phone</label><input id="phone" value="Not provided"><label>Device</label><input id="device" value="Samsung A52"><label>Complaint</label><textarea id="complaint" rows="6" placeholder="My phone screen is black but it vibrates..."></textarea><button class="primary" onclick="askAgent()">Analyse complaint</button></article><article><h3>Agent workspace</h3><div id="agentResult" class="muted">Ready to assist. Submit a complaint to begin.</div></article></div></section>
+<section id="repairs" class="hide"><h2>Repair management</h2><article id="repairList"></article></section>
+<section id="customers" class="hide"><h2>Customers</h2><article><button class="primary" onclick="newCustomer()">Add customer</button><div id="customerList"></div></article></section>
+<section id="inventory" class="hide"><h2>Inventory</h2><article><button class="primary" onclick="newItem()">Add inventory item</button><div id="inventoryList"></div></article></section>
+<section id="approvals" class="hide"><h2>AI approvals</h2><div id="approvalList"></div></section>
+<section id="audit" class="hide"><h2>Activity logs</h2><article id="auditList"></article></section>
+<footer>ARIFEEN & ZUBAIR · <span id="health">Connecting…</span></footer></main><div id="toast"></div>
+<!-- Floating Contact Buttons -->
+<div class="contact-buttons">
+    <a class="contact-btn location-btn"
+       href="https://www.google.com/maps/search/?api=1&query=52QP%2BW4V%2C+Bacha+Khan+Monument%2C+Muslimabad%2C+Mardan%2C+Pakistan"
+       target="_blank" rel="noopener noreferrer">
+        📍 View Location
+    </a>
+
+    <a class="contact-btn whatsapp-btn"
+       href="https://wa.me/923119935021"
+       href="https://wa.me/923091084623"
+
+       target="_blank" rel="noopener noreferrer">
+        💬 WhatsApp Us
+    </a>
+</div>
+<script src="/static/app.js"></script></body></html>
+
