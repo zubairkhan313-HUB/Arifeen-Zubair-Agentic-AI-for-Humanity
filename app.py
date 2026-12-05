@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -9,7 +11,9 @@ from agent.orchestrator import process_complaint, approve_action
 
 Base.metadata.create_all(bind=engine)
 app = FastAPI(title="KAARIGAR OS", version="1.0.0")
-app.mount("/static", StaticFiles(directory="static"), name="static")
+PROJECT_DIR = Path(__file__).resolve().parent
+STATIC_DIR = PROJECT_DIR / "static"
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 class CustomerIn(BaseModel):
     name: str = Field(min_length=2, max_length=100)
@@ -33,7 +37,7 @@ class DecisionIn(BaseModel):
     decision: str
 
 @app.get("/")
-def home(): return FileResponse("static/index.html")
+def home(): return FileResponse(STATIC_DIR / "index.html")
 @app.get("/api/health")
 def health(): return {"status":"healthy"}
 @app.get("/api/dashboard")
